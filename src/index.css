@@ -1,0 +1,60 @@
+:root {
+  --primary-color: #0f2847;
+  --secondary-color: #142f5c;
+  /* solid fallback color (kept for properties expecting a plain color) */
+  --background-color: #e8f4ff;
+  /* radial gradient background (light mist blue: bright misty center, subtle darker edges) */
+  --background-image: radial-gradient(circle at center, #f5fbff 0%, #e8f4ff 25%, #d6eafc 55%, #bcdff6 100%);
+  /* card background: light black mist for panels, buttons, cards */
+  --card-bg: rgba(50, 41, 41, 0.06);
+  --card-border: rgba(51, 35, 35, 0.08);
+  --text-color: #212630;
+  --border-color: #e2e8f0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--text-color);
+  /* use the gradient image for the page background, with a solid fallback color */
+  background: var(--background-image);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.app {
+  min-height: 100vh;
+  background: var(--background-image);
+  /* keep content below the fixed site header */
+  padding-top: 4rem;
+}
+
+/* When sidebar is pinned on small screens, add left padding so content is visible */
+@media (max-width: 900px) {
+  .app {
+    padding-left: 260px; /* width of the pinned side-nav */
+  }
+}

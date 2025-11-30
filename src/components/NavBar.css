@@ -1,0 +1,178 @@
+/* Basic navbar styles - lightweight and reusable */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1100;
+  background: transparent;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+}
+
+.logo {
+  font-weight: 700;
+  color: #1a365d;
+  text-decoration: none;
+  font-size: 1.25rem;
+}
+
+.logo-button {
+  font-weight: 700;
+  color: #1a365d;
+  background: transparent;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.nav-link {
+  color: #1a365d;
+  text-decoration: none;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+}
+
+.nav-link:hover {
+  background: rgba(0,0,0,0.04);
+}
+
+.nav-actions {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.login-link {
+  background-color: #16a34a;
+  color: white;
+  padding: 0.45rem 0.9rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.signup-link {
+  background: var(--card-bg);
+  color: #2c5282;
+  padding: 0.45rem 0.9rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  border: 1px solid rgba(44,82,130,0.06);
+}
+
+.nav-user {
+  color: #1a365d;
+  margin-right: 0.5rem;
+  font-weight: 600;
+}
+
+/* container helper is used elsewhere; ensure consistent width */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Menu button (visible on narrow screens) */
+.menu-button {
+  background: transparent;
+  border: none;
+  font-size: 1.25rem;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+}
+
+/* left dock - small vertical minimized bar */
+.left-dock {
+  position: fixed;
+  left: 8px;
+  top: 8px;
+  z-index: 1120;
+  background: var(--card-bg);
+  border-right: 1px solid var(--card-border);
+  padding: 6px;
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+.left-dock .menu-button { font-size: 20px; }
+
+/* Sidebar styles */
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms ease;
+  z-index: 1100;
+}
+.sidebar-overlay.open { opacity: 1; visibility: visible; }
+
+.side-nav {
+  position: fixed;
+  left: -320px;
+  top: 0;
+  bottom: 0;
+  width: 300px;
+  background: var(--card-bg);
+  border-right: 1px solid var(--card-border);
+  box-shadow: 4px 0 24px rgba(0,0,0,0.08);
+  transition: left 250ms ease;
+  z-index: 1110;
+  display: flex;
+  flex-direction: column;
+}
+.side-nav.open { left: 0; }
+
+.side-nav-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border-bottom: 1px solid var(--card-border);
+}
+.close-button { background: transparent; border: none; font-size: 1.25rem; cursor: pointer; }
+
+.side-links { display: flex; flex-direction: column; padding: 1rem; gap: 0.5rem; }
+.side-link { text-decoration: none; color: var(--text-color); padding: 0.6rem 0.75rem; border-radius: 6px; }
+.side-link:hover { background: rgba(0,0,0,0.04); }
+
+.side-actions { margin-top: auto; padding: 1rem; display:flex; gap:0.5rem; flex-direction: column; }
+
+/* Utilities for responsive behavior */
+.desktop-only { display: none; }
+
+@media (min-width: 900px) {
+  /* show menu button on desktop too so dock can expand the left sidebar */
+  .menu-button { display: inline-block; }
+  .desktop-only { display: flex; }
+  /* keep side-nav available on desktop (collapsed until toggled) */
+}
+
+/* On small screens (minimized), show a persistent left nav instead of hiding it behind a menu */
+@media (max-width: 900px) {
+  /* Keep header visible but compact */
+  .site-header { display: block; }
+  .menu-button { display: none; }
+
+  /* Make side-nav permanently visible on the left */
+  .side-nav { left: 0; position: fixed; width: 260px; }
+  .side-nav.open { left: 0; }
+
+  /* Hide the overlay when pinned */
+  .sidebar-overlay { display: none !important; }
+
+  /* Ensure desktop-only items are hidden (we'll use side-nav links) */
+  .desktop-only { display: none; }
+}

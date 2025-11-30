@@ -1,0 +1,58 @@
+/* Basic app styles to satisfy imports and provide layout */
+.app {
+  min-height: 100vh;
+  background: var(--background-color, #f7fafc);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.loading,
+.error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-size: 1.2rem;
+  text-align: center;
+  padding: 2rem;
+}
+
+.loading {
+  color: var(--primary-color, #2c5282);
+}
+
+.error {
+  color: #e53e3e;
+  flex-direction: column;
+}
+
+/* Loading animation */
+.loading::after {
+  content: '';
+  width: 1em;
+  height: 1em;
+  margin-left: 0.5em;
+  border: 2px solid #2c5282;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Simple reset for headings used in components */
+h1,h2,h3 { color: #2c5282; }
+
+/* Ensure router content is visible */
+.dashboard-header, .home-header { background: var(--background-image); }
+
+/* Fallback for elements that rely on index.css variables */
+:root {
+  --primary-color: #2c5282;
+  --secondary-color: #4a5568;
+  --background-color: #f7fafc;
+  --text-color: #1a202c;
+}

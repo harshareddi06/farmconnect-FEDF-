@@ -1,0 +1,6 @@
+.article-view{min-height:100vh;background:#f8fafc;display:flex;align-items:flex-start;padding:3rem}
+.article-container{max-width:800px;margin:0 auto;background:white;padding:2rem;border-radius:8px;box-shadow:0 6px 24px rgba(16,24,40,0.06)}
+.article-container h1{color:#1a365d;margin-top:0}
+.article-container .meta{color:#4a5568;margin-bottom:1rem}
+.article-body pre{white-space:pre-wrap;font-family:inherit;line-height:1.6;color:#2d3748}
+.back{background:#edf2f7;border:none;padding:0.4rem 0.6rem;border-radius:6px;cursor:pointer;margin-bottom:1rem}

@@ -1,0 +1,116 @@
+/* Global styles */
+:root {
+  --primary-color: #2c5282;
+  --secondary-color: #4a5568;
+  --background-color: #e6f6ea; /* unified light green */
+  --text-color: #1a202c;
+  --border-color: #e2e8f0;
+}
+
+.admin-dashboard {
+  min-height: 100vh;
+  background: var(--background-image);
+}
+
+.dashboard-header {
+  background: var(--background-image);
+  padding: 1rem 2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.home-button, .logout-button {
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.home-button {
+  background-color: #2c5282;
+  color: white;
+  margin-right: 0.6rem;
+}
+
+.home-button:hover { background-color: #1a365d; }
+
+.logout-button {
+  background-color: #e53e3e;
+  color: white;
+}
+
+.logout-button:hover { background-color: #c53030; }
+
+.dashboard-header h1 {
+  color: var(--primary-color);
+  margin: 0;
+}
+
+.dashboard-content {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: var(--background-image);
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card h3 {
+  color: var(--secondary-color);
+  margin: 0 0 0.5rem 0;
+}
+
+.stat-card p {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin: 0;
+}
+
+.admin-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.admin-actions section {
+  background: var(--background-image);
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.admin-actions h2 {
+  color: var(--primary-color);
+  margin-top: 0;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
